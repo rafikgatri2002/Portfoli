@@ -60,10 +60,10 @@ export const ui = {
       },
     },
     skills: {
-      title: { fr: "Les outils que j'utilise", en: "Tools I build with" },
+      title: { fr: "Ma façon de construire", en: "How I build" },
       intro: {
-        fr: "Du front-end aux serveurs et à la supervision — la stack avec laquelle je mène un projet de l'idée au service en production.",
-        en: "From front-end frameworks to servers and supervision — the stack I use to take a project from idea to running service.",
+        fr: "Je ne me présente pas comme expert d'un outil précis : ma force, c'est de livrer vite et de bout en bout en m'appuyant sur l'IA — bien cadrer un problème, choisir le bon outil pour chaque tâche et le pousser jusqu'en production. En dessous, une base solide et polyvalente sur toute la stack.",
+        en: "I don't pitch myself as an expert in one single tool: my strength is shipping fast and end to end with AI in the loop — framing a problem well, picking the right tool for each task, and taking it to production. Underneath, a solid, versatile working knowledge across the stack.",
       },
     },
     projects: {

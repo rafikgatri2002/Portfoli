@@ -104,6 +104,16 @@ export function Hero() {
 
           {/* Spec panel — the dossier "fiche" */}
           <aside className="mt-12 lg:mt-0">
+            <div className="mb-5 overflow-hidden rounded-2xl border border-brand-200/80 shadow-sm dark:border-brand-800/80">
+              <img
+                src="/rafik-gatri.jpg"
+                alt="Rafik Gatri"
+                width={760}
+                height={1140}
+                className="aspect-[4/5] w-full object-cover object-top"
+                loading="eager"
+              />
+            </div>
             <dl className="overflow-hidden rounded-2xl border border-brand-200/80 bg-white/80 shadow-sm backdrop-blur-sm dark:border-brand-800/80 dark:bg-brand-900/40">
               <div className="flex items-center justify-between border-b border-brand-200/70 px-4 py-2.5 dark:border-brand-800/70">
                 <span className="font-mono text-[0.7rem] uppercase tracking-wider text-brand-400 dark:text-brand-500">

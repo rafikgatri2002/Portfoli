@@ -50,13 +50,13 @@ export const profile: Profile = {
   // Short bio (About, 3–4 lines) — adapted from the CV « Profil »
   bio: {
     fr: [
-      "Développeur full-stack avec une solide base en systèmes et réseaux, actuellement en BTS Informatique de Gestion (parcours Réseaux & Sécurité) à Tunis.",
+      "Développeur full-stack avec une solide base en systèmes et réseaux, actuellement en BTS Informatique de Gestion à Tunis.",
       "Je construis des applications de gestion de bout en bout et je les mène jusqu'à la production — pipelines CI/CD, Windows Server et cloud (Azure / AWS).",
       "À l'aise sur toute la stack : Angular, React & React Native côté front, Python/FastAPI et Node.js côté back, avec des bases SQL et NoSQL.",
       "Je cherche aujourd'hui des missions full-stack à temps partiel et en freelance, où je peux porter des fonctionnalités de bout en bout.",
     ],
     en: [
-      "Full-stack developer with a strong systems & networking background, currently in a BTS Informatique de Gestion (Network & Security track) in Tunis.",
+      "Full-stack developer with a strong systems & networking background, currently in a BTS Informatique de Gestion in Tunis.",
       "I build end-to-end management applications and take them all the way to production — CI/CD pipelines, Windows Server, and cloud (Azure / AWS).",
       "Comfortable across the whole stack: Angular, React & React Native on the front, Python/FastAPI and Node.js on the back, with SQL and NoSQL databases.",
       "Now looking for part-time and freelance full-stack work where I can own features end to end.",
