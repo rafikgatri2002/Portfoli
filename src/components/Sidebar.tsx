@@ -104,6 +104,12 @@ export function Sidebar() {
       data-surface="side"
       className="fixed inset-y-0 left-0 z-40 hidden w-80 flex-col overflow-y-auto bg-side px-9 py-8 lg:flex"
     >
+      {/* Language and theme first, so a first-time visitor sees them without scrolling */}
+      <div className="-mt-1 mb-5 flex items-center justify-end gap-2">
+        <LanguageToggle surface="side" />
+        <ThemeToggle surface="side" />
+      </div>
+
       <a href="#home" className="block rounded-md">
         <Identity />
       </a>
@@ -143,10 +149,6 @@ export function Sidebar() {
 
       <div className="mt-auto pt-6">
         <CvButton full />
-        <div className="mt-4 flex items-center gap-2">
-          <LanguageToggle surface="side" />
-          <ThemeToggle surface="side" />
-        </div>
       </div>
     </aside>
   );
