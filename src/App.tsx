@@ -1,4 +1,5 @@
 import { Navbar } from "./components/Navbar";
+import { Sidebar } from "./components/Sidebar";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
 import { Skills } from "./components/Skills";
@@ -13,17 +14,20 @@ export default function App() {
   const { t } = useLang();
 
   return (
-    <div className="min-h-dvh bg-white text-brand-900 dark:bg-brand-950 dark:text-brand-100">
+    <div className="min-h-dvh bg-page text-ink">
       {/* Skip link for keyboard users */}
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
       >
         {t(ui.skipToContent)}
       </a>
 
       <Navbar />
+      <Sidebar />
 
+      {/* Desktop: content sits to the right of the fixed 20rem sidebar */}
+      <div className="lg:pl-80">
       <main id="main">
         <Hero />
         <About />
@@ -34,6 +38,7 @@ export default function App() {
       </main>
 
       <Footer />
+      </div>
     </div>
   );
 }

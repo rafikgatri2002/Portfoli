@@ -26,7 +26,7 @@ export function useTheme() {
     // Keep the browser UI colour in step with the page background
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#0a141f" : "#faf8f3");
+      ?.setAttribute("content", theme === "dark" ? "#07111b" : "#16293d");
     try {
       localStorage.setItem("theme", theme);
     } catch {

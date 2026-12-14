@@ -10,13 +10,11 @@ export function About() {
   return (
     <Section
       id="about"
-      index="01"
-      spine={t(ui.nav.about)}
       title={t(ui.sections.about.title)}
     >
-      <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
+      <div className="grid gap-10 lg:grid-cols-[1.7fr_1fr] lg:gap-14">
         <Reveal>
-          <div className="space-y-4 text-lg leading-relaxed text-brand-700/90 text-pretty dark:text-brand-200/85">
+          <div className="max-w-[65ch] space-y-4 text-lg leading-relaxed text-ink-soft text-pretty">
             {tl(profile.bio).map((line, i) => (
               <p key={i}>{line}</p>
             ))}
@@ -24,19 +22,14 @@ export function About() {
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
             {ui.about.highlights.map((h) => (
-              <div
-                key={h.value.en}
-                className="rounded-xl border border-brand-200/70 border-l-2 border-l-signal-500/70 bg-paper/70 p-4 transition-colors hover:border-brand-300 dark:border-brand-800/70 dark:border-l-signal-400/60 dark:bg-brand-900/40 dark:hover:border-brand-700"
-              >
-                <p className="font-serif text-lg font-semibold text-brand-800 dark:text-white">
-                  {t(h.value)}
-                </p>
-                <p className="mt-1 text-sm text-brand-500 dark:text-brand-300">{t(h.label)}</p>
+              <div key={h.value.en} className="flex flex-col-reverse">
+                <dt className="mt-1 text-sm text-muted">{t(h.label)}</dt>
+                <dd className="font-serif text-xl font-semibold leading-snug text-ink">{t(h.value)}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </Reveal>
       </div>
     </Section>
