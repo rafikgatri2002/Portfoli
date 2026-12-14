@@ -18,12 +18,12 @@ export function Footer() {
           </span>
         </div>
 
-        <div className="flex items-center gap-4 text-sm">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm">
           <a
             href={profile.contact.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-brand-500 transition-colors hover:text-brand-900 dark:text-brand-400 dark:hover:text-white"
+            className="py-1.5 text-brand-500 transition-colors hover:text-brand-900 dark:text-brand-400 dark:hover:text-white"
           >
             {t(ui.footer.github)}
           </a>
@@ -31,26 +31,26 @@ export function Footer() {
             href={profile.contact.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-brand-500 transition-colors hover:text-brand-900 dark:text-brand-400 dark:hover:text-white"
+            className="py-1.5 text-brand-500 transition-colors hover:text-brand-900 dark:text-brand-400 dark:hover:text-white"
           >
             {t(ui.contact.labels.linkedin)}
           </a>
           <a
             href={`mailto:${profile.contact.email}`}
-            className="text-brand-500 transition-colors hover:text-brand-900 dark:text-brand-400 dark:hover:text-white"
+            className="py-1.5 text-brand-500 transition-colors hover:text-brand-900 dark:text-brand-400 dark:hover:text-white"
           >
             {t(ui.footer.email)}
           </a>
           <a
             href={profile.cvPath}
             download={profile.cvFileName}
-            className="text-brand-500 transition-colors hover:text-brand-900 dark:text-brand-400 dark:hover:text-white"
+            className="py-1.5 text-brand-500 transition-colors hover:text-brand-900 dark:text-brand-400 dark:hover:text-white"
           >
             {t(ui.cvShort)}
           </a>
           <a
             href="#home"
-            className="inline-flex items-center gap-1 text-brand-500 transition-colors hover:text-brand-900 dark:text-brand-400 dark:hover:text-white"
+            className="inline-flex items-center gap-1 py-1.5 text-brand-500 transition-colors hover:text-brand-900 dark:text-brand-400 dark:hover:text-white"
           >
             {t(ui.footer.top)}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

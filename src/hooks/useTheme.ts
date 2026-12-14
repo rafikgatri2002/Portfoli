@@ -23,6 +23,10 @@ export function useTheme() {
     } else {
       root.classList.remove("dark");
     }
+    // Keep the browser UI colour in step with the page background
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#0a141f" : "#faf8f3");
     try {
       localStorage.setItem("theme", theme);
     } catch {

@@ -10,7 +10,8 @@ export function LanguageToggle() {
     <button
       type="button"
       onClick={toggleLang}
-      aria-label={label}
+      // Accessible name starts with the visible text so voice-control users can say "FR EN"
+      aria-label={`FR / EN, ${label}`}
       title={label}
       className="inline-flex h-9 items-center gap-1 rounded-lg border border-brand-200/70 bg-white/60 px-2.5 font-mono text-xs transition-colors hover:bg-brand-50 dark:border-brand-700/60 dark:bg-brand-900/60 dark:hover:bg-brand-800"
     >

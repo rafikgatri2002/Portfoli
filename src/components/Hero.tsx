@@ -47,7 +47,7 @@ export function Hero() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center rounded-xl bg-brand-800 px-5 py-3 text-base font-semibold text-white shadow-sm transition-all hover:bg-brand-900 hover:shadow-md dark:bg-brand-700 dark:hover:bg-brand-600"
+                className="inline-flex items-center justify-center rounded-xl bg-brand-800 px-5 py-3 text-base font-semibold text-white shadow-sm transition-[background-color,box-shadow] hover:bg-brand-900 hover:shadow-md dark:bg-brand-700 dark:hover:bg-brand-600"
               >
                 {t(ui.hero.viewProjects)}
               </a>
@@ -112,6 +112,7 @@ export function Hero() {
                 height={1140}
                 className="aspect-[4/5] w-full object-cover object-top"
                 loading="eager"
+                fetchPriority="high"
               />
             </div>
             <dl className="overflow-hidden rounded-2xl border border-brand-200/80 bg-white/80 shadow-sm backdrop-blur-sm dark:border-brand-800/80 dark:bg-brand-900/40">

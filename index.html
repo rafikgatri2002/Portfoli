@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#1f3a56" />
+    <meta name="theme-color" content="#faf8f3" />
 
     <!-- Primary meta tags (French primary) -->
     <title>Rafik Gatri — Développeur Full Stack & Systèmes</title>
@@ -59,6 +59,7 @@
           var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
           if (stored === "dark" || (!stored && prefersDark)) {
             document.documentElement.classList.add("dark");
+            document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0a141f");
           }
         } catch (e) {}
         try {

@@ -21,7 +21,8 @@ export function Reveal({ children, delay = 0, className = "", as = "div" }: Reve
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (prefersReduced) {
+    // No IntersectionObserver (very old browsers, some bots): show immediately
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
       setVisible(true);
       return;
     }
@@ -50,6 +51,7 @@ export function Reveal({ children, delay = 0, className = "", as = "div" }: Reve
   return (
     <Tag
       ref={ref}
+      data-reveal=""
       className={className}
       style={{
         opacity: visible ? 1 : 0,
