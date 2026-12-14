@@ -15,6 +15,11 @@ export const ui = {
     contact: { fr: "Contact", en: "Contact" },
   } satisfies Record<string, LS>,
 
+  sidebar: {
+    navLabel: { fr: "Sections", en: "Sections" },
+    contactLabel: { fr: "Coordonnées", en: "Contact details" },
+  },
+
   menu: {
     open: { fr: "Ouvrir le menu", en: "Open menu" },
     close: { fr: "Fermer le menu", en: "Close menu" },

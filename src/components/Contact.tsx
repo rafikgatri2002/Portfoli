@@ -27,7 +27,7 @@ function CopyEmailButton() {
       type="button"
       onClick={copy}
       aria-label={copied ? t(ui.contact.copiedAria) : t(ui.contact.copyAria)}
-      className="inline-flex items-center gap-2 rounded-lg border border-brand-200 bg-white px-3 py-2 text-sm font-medium text-brand-700 transition-colors hover:bg-brand-50 dark:border-brand-700 dark:bg-brand-900/50 dark:text-brand-100 dark:hover:bg-brand-800"
+      className="inline-flex items-center gap-2 rounded-lg border border-line bg-page px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-tint"
     >
       {copied ? (
         <>
@@ -64,25 +64,25 @@ function ContactRow({ icon, label, value, href, external, action, muted }: Conta
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`font-medium underline-offset-4 transition-colors hover:text-brand-900 hover:underline decoration-signal-500 dark:hover:text-white ${
-        muted ? "text-brand-400 dark:text-brand-500" : "text-brand-700 dark:text-brand-100"
+      className={`font-medium underline-offset-4 transition-colors hover:text-accent hover:underline decoration-accent ${
+        muted ? "text-muted" : "text-ink"
       }`}
     >
       {value}
     </a>
   ) : (
-    <span className={`font-medium ${muted ? "text-brand-400 dark:text-brand-500" : "text-brand-700 dark:text-brand-100"}`}>
+    <span className={`font-medium ${muted ? "text-muted" : "text-ink"}`}>
       {value}
     </span>
   );
 
   return (
-    <div className="flex items-center gap-4 rounded-xl border border-brand-200/70 bg-white p-4 dark:border-brand-800/70 dark:bg-brand-900/40">
-      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-800/60 dark:text-brand-200">
+    <div className="flex items-center gap-4 rounded-lg border border-line bg-page p-4">
+      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-tint text-accent">
         {icon}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="font-mono text-xs text-brand-400 dark:text-brand-500">{label}</p>
+        <p className="text-xs text-muted">{label}</p>
         <p className="break-all">{valueEl}</p>
       </div>
       {action}
@@ -96,8 +96,6 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      index="05"
-      spine={t(ui.nav.contact)}
       title={t(ui.sections.contact.title)}
       intro={t(ui.sections.contact.intro)}
     >
@@ -160,7 +158,7 @@ export function Contact() {
       </div>
 
       <Reveal delay={110}>
-        <p className="mt-6 text-sm text-brand-400 dark:text-brand-500">{t(ui.contact.formNote)}</p>
+        <p className="mt-6 text-sm text-muted">{t(ui.contact.formNote)}</p>
       </Reveal>
     </Section>
   );

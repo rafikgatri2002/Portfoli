@@ -55,11 +55,11 @@ function deriveStatus(project: Project): Status {
 function StatusChip({ status }: { status: Status }) {
   const { t } = useLang();
   const base =
-    "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset";
+"inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset";
 
   if (status === "confidential") {
     return (
-      <span className={`${base} bg-brand-50 text-brand-500 ring-brand-200 dark:bg-brand-800/60 dark:text-brand-300 dark:ring-brand-700`}>
+      <span className={`${base} bg-tint text-muted ring-line`}>
         <LockIcon />
         {t(ui.projects.status.confidential)}
       </span>
@@ -67,15 +67,15 @@ function StatusChip({ status }: { status: Status }) {
   }
   if (status === "live") {
     return (
-      <span className={`${base} bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30`}>
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+      <span className={`${base} bg-live-bg text-live-ink ring-live-ink/30`}>
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-live-ink" />
         {t(ui.projects.status.live)}
       </span>
     );
   }
   return (
-    <span className={`${base} bg-signal-50 text-signal-700 ring-signal-200 dark:bg-signal-400/10 dark:text-signal-300 dark:ring-signal-400/30`}>
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal-500 dark:bg-signal-400" />
+    <span className={`${base} bg-page text-ink-soft ring-line-strong`}>
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
       {t(ui.projects.status.soon)}
     </span>
   );
@@ -95,7 +95,7 @@ function ProjectLinkButton({ link, label, icon, projectTitle }: LinkConfig) {
   if (link.type === "none") return null;
 
   const base =
-    "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors";
+"inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors";
 
   if (link.type === "live") {
     return (
@@ -104,7 +104,7 @@ function ProjectLinkButton({ link, label, icon, projectTitle }: LinkConfig) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${label} — ${projectTitle} ${t(ui.projects.opensNewTab)}`}
-        className={`${base} bg-brand-800 text-white hover:bg-brand-900 dark:bg-brand-700 dark:hover:bg-brand-600`}
+        className={`${base} bg-accent text-on-accent hover:bg-accent-hover`}
       >
         {icon}
         {label}
@@ -115,7 +115,7 @@ function ProjectLinkButton({ link, label, icon, projectTitle }: LinkConfig) {
   if (link.type === "private") {
     return (
       <span
-        className={`${base} cursor-not-allowed border border-brand-200/70 text-brand-400 dark:border-brand-700/60 dark:text-brand-500`}
+        className={`${base} cursor-not-allowed border border-line text-muted`}
       >
         <LockIcon />
         {label}
@@ -127,11 +127,11 @@ function ProjectLinkButton({ link, label, icon, projectTitle }: LinkConfig) {
   // "soon" — clearly-marked placeholder to fill or remove later
   return (
     <span
-      className={`${base} cursor-default border border-dashed border-brand-300/80 text-brand-400 dark:border-brand-700 dark:text-brand-500`}
+      className={`${base} cursor-default border border-dashed border-line-strong text-muted`}
     >
       {icon}
       {label}
-      <span className="ml-0.5 text-xs font-normal opacity-70" aria-hidden="true">{t(ui.projects.soonSuffix)}</span>
+      <span className="ml-0.5 text-xs font-normal" aria-hidden="true">{t(ui.projects.soonSuffix)}</span>
       <span className="sr-only">, {t(ui.projects.comingSoonAria)}</span>
     </span>
   );
@@ -190,32 +190,32 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <>
-    <article className="group flex h-full flex-col rounded-2xl border border-brand-200/70 bg-white p-6 shadow-sm transition-[transform,border-color,box-shadow] hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg dark:border-brand-800/70 dark:bg-brand-900/40 dark:hover:border-brand-700">
+    <article className="flex h-full flex-col rounded-lg border border-line bg-page p-6">
       <div className="flex items-center justify-between gap-3">
-        <span className="font-mono text-xs text-brand-400 dark:text-brand-500">{project.org}</span>
+        <span className="text-xs text-muted">{project.org}</span>
         <StatusChip status={status} />
       </div>
 
-      <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-brand-800 text-balance dark:text-white">
+      <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-ink text-balance">
         {t(project.title)}
       </h3>
-      <p className="mt-1 text-sm font-medium text-brand-500 dark:text-brand-300">
+      <p className="mt-1 text-sm font-medium text-muted">
         {t(project.tagline)}
       </p>
 
-      <p className="mt-4 text-sm leading-relaxed text-brand-600/90 text-pretty dark:text-brand-200/80">
+      <p className="mt-4 text-sm leading-relaxed text-ink-soft text-pretty">
         {t(project.description)}
       </p>
 
       <div className="mt-5">
-        <span className="font-mono text-[0.7rem] text-brand-400 dark:text-brand-500">
+        <span className="text-xs font-medium text-muted">
           {t(ui.projects.stackLabel)}
         </span>
         <ul className="mt-1.5 flex flex-wrap gap-1.5">
           {project.tech.map((tech) => (
             <li
               key={tech}
-              className="rounded-md bg-brand-50 px-2 py-0.5 font-mono text-xs font-medium text-brand-600 ring-1 ring-inset ring-brand-100 dark:bg-brand-800/60 dark:text-brand-200 dark:ring-brand-700/50"
+              className="rounded-md bg-tint px-2 py-0.5 text-xs font-medium text-ink-soft ring-1 ring-inset ring-line"
             >
               {tech}
             </li>
@@ -226,7 +226,7 @@ function ProjectCard({ project }: { project: Project }) {
       {gallery.length > 0 && (
         <div className="mt-5">
           <div
-            className="relative h-64 overflow-hidden rounded-xl border border-brand-200/70 bg-brand-50/60 dark:border-brand-800/70 dark:bg-brand-900/30 sm:h-72"
+            className="relative h-64 overflow-hidden rounded-xl border border-line bg-tint sm:h-72"
             onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
             onTouchEnd={(e) => {
               if (touchX.current == null) return;
@@ -284,7 +284,7 @@ function ProjectCard({ project }: { project: Project }) {
                   type="button"
                   aria-label={t(ui.projects.prevImage)}
                   onClick={() => go(-1)}
-                  className="absolute left-1.5 top-1/2 z-20 flex -translate-y-1/2 items-center justify-center rounded-full bg-white/85 p-1.5 text-brand-700 shadow ring-1 ring-brand-200 backdrop-blur transition hover:bg-white dark:bg-brand-900/85 dark:text-brand-100 dark:ring-brand-700"
+                  className="absolute left-1.5 top-1/2 z-20 flex -translate-y-1/2 items-center justify-center rounded-full bg-page p-1.5 text-ink shadow ring-1 ring-line transition-colors hover:bg-tint"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
                 </button>
@@ -292,7 +292,7 @@ function ProjectCard({ project }: { project: Project }) {
                   type="button"
                   aria-label={t(ui.projects.nextImage)}
                   onClick={() => go(1)}
-                  className="absolute right-1.5 top-1/2 z-20 flex -translate-y-1/2 items-center justify-center rounded-full bg-white/85 p-1.5 text-brand-700 shadow ring-1 ring-brand-200 backdrop-blur transition hover:bg-white dark:bg-brand-900/85 dark:text-brand-100 dark:ring-brand-700"
+                  className="absolute right-1.5 top-1/2 z-20 flex -translate-y-1/2 items-center justify-center rounded-full bg-page p-1.5 text-ink shadow ring-1 ring-line transition-colors hover:bg-tint"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
                 </button>
@@ -314,7 +314,7 @@ function ProjectCard({ project }: { project: Project }) {
                   <span
                     aria-hidden="true"
                     className={`h-1.5 rounded-full transition-[width,background-color] ${
-                      i === idx ? "w-4 bg-brand-500" : "w-1.5 bg-brand-300 dark:bg-brand-700"
+                      i === idx ? "w-4 bg-accent" : "w-1.5 bg-line-strong"
                     }`}
                   />
                 </button>
@@ -333,13 +333,13 @@ function ProjectCard({ project }: { project: Project }) {
           <a
             href={project.apk}
             download
-            className="mb-3 flex items-center justify-center gap-2 rounded-xl bg-brand-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-[background-color,box-shadow] hover:bg-brand-900 hover:shadow-md dark:bg-brand-700 dark:hover:bg-brand-600"
+            className="mb-3 flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
             </svg>
             {t(ui.projects.downloadApk)}
-            <span className="font-normal text-white/70">· {t(ui.projects.androidOnly)}</span>
+            <span className="font-normal">· {t(ui.projects.androidOnly)}</span>
           </a>
         )}
         <div className="flex flex-wrap gap-2">
@@ -349,7 +349,7 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
 
         {project.note && (
-          <p className="mt-4 flex items-start gap-1.5 text-xs leading-relaxed text-brand-400 dark:text-brand-500">
+          <p className="mt-4 flex items-start gap-1.5 text-xs leading-relaxed text-muted">
             <span className="mt-0.5 shrink-0">
               <LockIcon />
             </span>
@@ -447,8 +447,6 @@ export function Projects() {
   return (
     <Section
       id="projects"
-      index="03"
-      spine={t(ui.nav.projects)}
       title={t(ui.sections.projects.title)}
       intro={t(ui.sections.projects.intro)}
     >

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#faf8f3" />
+    <meta name="theme-color" content="#16293d" />
 
     <!-- Primary meta tags (French primary) -->
     <title>Rafik Gatri — Développeur Full Stack & Systèmes</title>
@@ -43,11 +43,11 @@
     />
     <meta name="twitter:image" content="https://rafikgatri.vercel.app/og-image.png" />
 
-    <!-- Fonts: preconnect + Inter (sans) + Fraunces (display serif) + IBM Plex Mono (technical meta) -->
+    <!-- Fonts: Source Serif 4 (headings, echoes the CV) + Public Sans (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap"
       rel="stylesheet"
     />
 
@@ -59,7 +59,7 @@
           var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
           if (stored === "dark" || (!stored && prefersDark)) {
             document.documentElement.classList.add("dark");
-            document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0a141f");
+            document.querySelector('meta[name="theme-color"]').setAttribute("content", "#07111b");
           }
         } catch (e) {}
         try {

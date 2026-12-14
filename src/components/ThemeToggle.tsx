@@ -2,7 +2,12 @@ import { useTheme } from "../hooks/useTheme";
 import { useLang } from "../i18n/LanguageProvider";
 import { ui } from "../i18n/strings";
 
-export function ThemeToggle() {
+export const toggleClass = (surface: "side" | "page") =>
+  surface === "side"
+    ? "border-side-line text-side-ink hover:bg-side-raised"
+    : "border-line text-ink hover:bg-tint";
+
+export function ThemeToggle({ surface = "page" }: { surface?: "side" | "page" }) {
   const { theme, toggleTheme } = useTheme();
   const { t } = useLang();
   const isDark = theme === "dark";
@@ -14,7 +19,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-brand-200/70 bg-white/60 text-brand-700 transition-colors hover:bg-brand-50 dark:border-brand-700/60 dark:bg-brand-900/60 dark:text-brand-200 dark:hover:bg-brand-800"
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-md border transition-colors ${toggleClass(surface)}`}
     >
       {isDark ? (
         // Sun
