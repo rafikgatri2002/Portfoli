@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageToggle } from "./LanguageToggle";
 import { profile } from "../data/profile";
@@ -20,6 +20,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("home");
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const firstMenuLinkRef = useRef<HTMLAnchorElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -28,12 +30,19 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu on Escape
+  // Mobile menu: move focus to the first link on open; Escape closes and returns focus to the button
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    if (!open) return;
+    firstMenuLinkRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [open]);
 
   // Scrollspy — highlight the section currently in view
   useEffect(() => {
@@ -83,7 +92,7 @@ export function Navbar() {
               <a
                 key={l.href}
                 href={l.href}
-                aria-current={isActive ? "true" : undefined}
+                aria-current={isActive ? "location" : undefined}
                 className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   isActive
                     ? "text-brand-900 dark:text-white"
@@ -121,9 +130,10 @@ export function Navbar() {
           <LanguageToggle />
           <ThemeToggle />
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setOpen((o) => !o)}
-            aria-label="Menu"
+            aria-label={open ? t(ui.menu.close) : t(ui.menu.open)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-brand-200/70 text-brand-700 dark:border-brand-700/60 dark:text-brand-200"
@@ -151,6 +161,7 @@ export function Navbar() {
             {links.map((l, i) => (
               <a
                 key={l.href}
+                ref={i === 0 ? firstMenuLinkRef : undefined}
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-3 rounded-lg px-3 py-3 text-base font-medium text-brand-700 hover:bg-brand-50 dark:text-brand-100 dark:hover:bg-brand-900"

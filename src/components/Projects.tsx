@@ -115,11 +115,11 @@ function ProjectLinkButton({ link, label, icon, projectTitle }: LinkConfig) {
   if (link.type === "private") {
     return (
       <span
-        aria-label={`${label} — ${t(ui.projects.privateAria)}`}
         className={`${base} cursor-not-allowed border border-brand-200/70 text-brand-400 dark:border-brand-700/60 dark:text-brand-500`}
       >
         <LockIcon />
         {label}
+        <span className="sr-only">, {t(ui.projects.privateAria)}</span>
       </span>
     );
   }
@@ -127,12 +127,12 @@ function ProjectLinkButton({ link, label, icon, projectTitle }: LinkConfig) {
   // "soon" — clearly-marked placeholder to fill or remove later
   return (
     <span
-      aria-label={`${label} — ${t(ui.projects.comingSoonAria)}`}
       className={`${base} cursor-default border border-dashed border-brand-300/80 text-brand-400 dark:border-brand-700 dark:text-brand-500`}
     >
       {icon}
       {label}
-      <span className="ml-0.5 text-xs font-normal opacity-70">{t(ui.projects.soonSuffix)}</span>
+      <span className="ml-0.5 text-xs font-normal opacity-70" aria-hidden="true">{t(ui.projects.soonSuffix)}</span>
+      <span className="sr-only">, {t(ui.projects.comingSoonAria)}</span>
     </span>
   );
 }
@@ -145,6 +145,9 @@ function ProjectCard({ project }: { project: Project }) {
   const [open, setOpen] = useState(false);
   const [idx, setIdx] = useState(0);
   const touchX = useRef<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const gallery = project.gallery ?? [];
   const go = (d: number) =>
     setIdx((i) => (gallery.length ? (i + d + gallery.length) % gallery.length : 0));
@@ -155,19 +158,39 @@ function ProjectCard({ project }: { project: Project }) {
       if (e.key === "Escape") setOpen(false);
       else if (e.key === "ArrowLeft") go(-1);
       else if (e.key === "ArrowRight") go(1);
+      else if (e.key === "Tab" && dialogRef.current) {
+        // Keep keyboard focus inside the lightbox while it is open
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>("button:not([tabindex='-1'])")
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener("keydown", onKey);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Move focus into the dialog, and give it back to the opener on close
+    openerRef.current = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = previous;
+      openerRef.current?.focus();
     };
   }, [open]);
 
   return (
     <>
-    <article className="group flex h-full flex-col rounded-2xl border border-brand-200/70 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg dark:border-brand-800/70 dark:bg-brand-900/40 dark:hover:border-brand-700">
+    <article className="group flex h-full flex-col rounded-2xl border border-brand-200/70 bg-white p-6 shadow-sm transition-[transform,border-color,box-shadow] hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg dark:border-brand-800/70 dark:bg-brand-900/40 dark:hover:border-brand-700">
       <div className="flex items-center justify-between gap-3">
         <span className="font-mono text-xs text-brand-400 dark:text-brand-500">{project.org}</span>
         <StatusChip status={status} />
@@ -216,30 +239,44 @@ function ProjectCard({ project }: { project: Project }) {
               className="flex h-full transition-transform duration-300 ease-out"
               style={{ transform: `translateX(-${idx * 100}%)` }}
             >
-              {gallery.map((src) => (
-                <div key={src} className="flex h-full w-full shrink-0 items-center justify-center">
-                  <img
-                    src={src}
-                    alt={`${t(project.title)} ${t(ui.projects.links.screenshots)}`}
-                    loading="lazy"
-                    draggable={false}
+              {gallery.map((src, i) => (
+                <div
+                  key={src}
+                  aria-hidden={i !== idx}
+                  className="flex h-full w-full shrink-0 items-center justify-center"
+                >
+                  <button
+                    type="button"
+                    tabIndex={i === idx ? 0 : -1}
                     onClick={() => setOpen(true)}
-                    className="max-h-full max-w-full cursor-zoom-in object-contain"
-                  />
+                    aria-label={`${t(ui.projects.openImage)} ${i + 1} / ${gallery.length}`}
+                    className="flex h-full max-h-full max-w-full cursor-zoom-in items-center justify-center"
+                  >
+                    <img
+                      src={src}
+                      alt={`${t(project.title)}, ${t(ui.projects.screenshot)} ${i + 1} / ${gallery.length}`}
+                      loading="lazy"
+                      draggable={false}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </button>
                 </div>
               ))}
             </div>
             {gallery.length > 1 && (
               <>
+                {/* Wide tap zones for mouse/touch only; the visible arrows below are the accessible controls */}
                 <button
                   type="button"
-                  aria-label={t(ui.projects.prevImage)}
+                  aria-hidden="true"
+                  tabIndex={-1}
                   onClick={() => go(-1)}
                   className="absolute inset-y-0 left-0 z-10 w-[22%] cursor-pointer"
                 />
                 <button
                   type="button"
-                  aria-label={t(ui.projects.nextImage)}
+                  aria-hidden="true"
+                  tabIndex={-1}
                   onClick={() => go(1)}
                   className="absolute inset-y-0 right-0 z-10 w-[22%] cursor-pointer"
                 />
@@ -263,19 +300,30 @@ function ProjectCard({ project }: { project: Project }) {
             )}
           </div>
           {gallery.length > 1 && (
-            <div className="mt-2.5 flex justify-center gap-1.5">
+            <>
+            <div className="mt-1 flex justify-center">
               {gallery.map((g, i) => (
                 <button
                   key={g}
                   type="button"
-                  aria-label={`${t(ui.projects.links.screenshots)} ${i + 1}`}
+                  aria-label={`${t(ui.projects.screenshot)} ${i + 1} / ${gallery.length}`}
+                  aria-current={i === idx ? "true" : undefined}
                   onClick={() => setIdx(i)}
-                  className={`h-1.5 rounded-full transition-all ${
-                    i === idx ? "w-4 bg-brand-500" : "w-1.5 bg-brand-300 dark:bg-brand-700"
-                  }`}
-                />
+                  className="flex h-6 min-w-6 items-center justify-center rounded-full"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 rounded-full transition-[width,background-color] ${
+                      i === idx ? "w-4 bg-brand-500" : "w-1.5 bg-brand-300 dark:bg-brand-700"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
+            <p className="sr-only" aria-live="polite">
+              {t(ui.projects.screenshot)} {idx + 1} / {gallery.length}
+            </p>
+            </>
           )}
         </div>
       )}
@@ -285,7 +333,7 @@ function ProjectCard({ project }: { project: Project }) {
           <a
             href={project.apk}
             download
-            className="mb-3 flex items-center justify-center gap-2 rounded-xl bg-brand-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-brand-900 hover:shadow-md dark:bg-brand-700 dark:hover:bg-brand-600"
+            className="mb-3 flex items-center justify-center gap-2 rounded-xl bg-brand-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-[background-color,box-shadow] hover:bg-brand-900 hover:shadow-md dark:bg-brand-700 dark:hover:bg-brand-600"
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
@@ -312,8 +360,10 @@ function ProjectCard({ project }: { project: Project }) {
     </article>
     {open && createPortal(
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
+        aria-label={`${t(project.title)}, ${t(ui.projects.links.screenshots)}`}
         onClick={() => setOpen(false)}
         className="fixed inset-0 z-[60] overflow-hidden bg-black/80 backdrop-blur-sm"
       >
@@ -328,11 +378,15 @@ function ProjectCard({ project }: { project: Project }) {
             touchX.current = null;
           }}
         >
-          {gallery.map((src) => (
-            <div key={src} className="flex h-full w-full shrink-0 items-center justify-center p-4 sm:p-8">
+          {gallery.map((src, i) => (
+            <div
+              key={src}
+              aria-hidden={i !== idx}
+              className="flex h-full w-full shrink-0 items-center justify-center p-4 sm:p-8"
+            >
               <img
                 src={src}
-                alt={t(project.title)}
+                alt={`${t(project.title)}, ${t(ui.projects.screenshot)} ${i + 1} / ${gallery.length}`}
                 draggable={false}
                 onClick={(e) => e.stopPropagation()}
                 className="max-h-[88vh] max-w-[94vw] rounded-lg object-contain shadow-2xl"
@@ -341,6 +395,7 @@ function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
         <button
+          ref={closeRef}
           type="button"
           onClick={() => setOpen(false)}
           aria-label={t(ui.projects.closeImage)}
@@ -374,7 +429,7 @@ function ProjectCard({ project }: { project: Project }) {
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
             </button>
-            <div className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-black/40 px-2.5 py-1 text-xs font-medium text-white/90">
+            <div aria-live="polite" className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-black/40 px-2.5 py-1 text-xs font-medium text-white/90">
               {idx + 1} / {gallery.length}
             </div>
           </>
@@ -397,13 +452,13 @@ export function Projects() {
       title={t(ui.sections.projects.title)}
       intro={t(ui.sections.projects.intro)}
     >
-      <Reveal>
-        <div className="grid gap-5 md:grid-cols-2">
-          {projects.map((project) => (
-            <ProjectCard key={project.title.en} project={project} />
-          ))}
-        </div>
-      </Reveal>
+      <div className="grid gap-5 md:grid-cols-2">
+        {projects.map((project, i) => (
+          <Reveal key={project.title.en} delay={(i % 2) * 70} className="h-full">
+            <ProjectCard project={project} />
+          </Reveal>
+        ))}
+      </div>
     </Section>
   );
 }

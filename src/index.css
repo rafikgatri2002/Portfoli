@@ -73,6 +73,19 @@
     @apply bg-brand-950 text-brand-100;
   }
 
+  /* Dark scrollbars and native controls in dark mode */
+  html.dark {
+    color-scheme: dark;
+  }
+
+  /* Never print (or PDF-export) content that is still waiting for its reveal animation */
+  @media print {
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
   /* Honour reduced-motion preferences */
   @media (prefers-reduced-motion: reduce) {
     html {

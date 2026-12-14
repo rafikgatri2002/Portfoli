@@ -15,6 +15,11 @@ export const ui = {
     contact: { fr: "Contact", en: "Contact" },
   } satisfies Record<string, LS>,
 
+  menu: {
+    open: { fr: "Ouvrir le menu", en: "Open menu" },
+    close: { fr: "Fermer le menu", en: "Close menu" },
+  },
+
   cvShort: { fr: "CV", en: "CV" },
   downloadCv: { fr: "Télécharger le CV", en: "Download CV" },
 
@@ -133,6 +138,8 @@ export const ui = {
     prevImage: { fr: "Image précédente", en: "Previous image" },
     nextImage: { fr: "Image suivante", en: "Next image" },
     closeImage: { fr: "Fermer l’aperçu", en: "Close preview" },
+    openImage: { fr: "Agrandir la capture", en: "Enlarge screenshot" },
+    screenshot: { fr: "Capture", en: "Screenshot" },
     downloadApk: { fr: "Télécharger l’APK", en: "Download APK" },
     androidOnly: { fr: "Android uniquement", en: "Android only" },
   },
