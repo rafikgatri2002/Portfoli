@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Personal developer portfolio of Rafik Gatri — Full-stack & Systems developer.",
+  "description": "Personal developer portfolio of Rafik Gatri, full-stack developer (FastAPI, Angular, React).",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
