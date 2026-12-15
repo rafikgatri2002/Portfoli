@@ -86,6 +86,9 @@ export const ui = {
     education: {
       title: { fr: "Formation", en: "Education" },
     },
+    certifications: {
+      title: { fr: "Certifications", en: "Certifications" },
+    },
     experience: {
       title: { fr: "Mon parcours", en: "Where I've worked" },
       intro: {
