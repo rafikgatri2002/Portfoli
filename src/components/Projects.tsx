@@ -45,8 +45,10 @@ function LockIcon() {
 type Status = "live" | "confidential" | "soon";
 
 /** Derive a single status for the entry from its primary (demo) link. */
-function deriveStatus(project: Project): Status {
+function deriveStatus(project: Project): Status | null {
   const demo = project.links.demo.type;
+  // No link of any kind (e.g. a team challenge with nothing public): show no badge.
+  if (Object.values(project.links).every((l) => l.type === "none")) return null;
   if (demo === "private") return "confidential";
   if (demo === "live") return "live";
   return "soon";
@@ -193,7 +195,7 @@ function ProjectCard({ project }: { project: Project }) {
     <article className="flex h-full flex-col rounded-lg border border-line bg-page p-6">
       <div className="flex items-center justify-between gap-3">
         <span className="text-xs text-muted">{project.org}</span>
-        <StatusChip status={status} />
+        {status && <StatusChip status={status} />}
       </div>
 
       <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-ink text-balance">

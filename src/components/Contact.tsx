@@ -157,9 +157,6 @@ export function Contact() {
         </Reveal>
       </div>
 
-      <Reveal delay={110}>
-        <p className="mt-6 text-sm text-muted">{t(ui.contact.formNote)}</p>
-      </Reveal>
     </Section>
   );
 }

@@ -19,16 +19,16 @@
         font-family="Georgia, serif" font-size="44" font-weight="700" fill="#ffffff">RG</text>
 
   <!-- Availability pill -->
-  <rect x="80" y="236" width="360" height="46" rx="23" fill="#ffffff" opacity="0.08"/>
+  <rect x="80" y="236" width="440" height="46" rx="23" fill="#ffffff" opacity="0.08"/>
   <circle cx="108" cy="259" r="7" fill="#34d399"/>
   <text x="126" y="260" dominant-baseline="central"
-        font-family="'Segoe UI', Arial, sans-serif" font-size="20" fill="#dbe6f0">Open to part-time &amp; freelance work</text>
+        font-family="'Segoe UI', Arial, sans-serif" font-size="20" fill="#dbe6f0">Open to internship, freelance &amp; part-time</text>
 
   <!-- Name -->
   <text x="78" y="360" font-family="Georgia, serif" font-size="92" font-weight="700" fill="#ffffff">Rafik Gatri</text>
 
   <!-- Title -->
-  <text x="80" y="430" font-family="'Segoe UI', Arial, sans-serif" font-size="38" font-weight="600" fill="#9db4cb">Développeur Full Stack &amp; Systèmes</text>
+  <text x="80" y="430" font-family="'Segoe UI', Arial, sans-serif" font-size="38" font-weight="600" fill="#9db4cb">Développeur full-stack</text>
 
   <!-- Stack line -->
   <text x="80" y="498" font-family="'Segoe UI', Arial, sans-serif" font-size="26" fill="#c4d6e5">Angular · React · React Native · Node.js · Python / FastAPI · DevOps</text>

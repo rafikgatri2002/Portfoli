@@ -1,6 +1,6 @@
 import { Section } from "./ui/Section";
 import { Reveal } from "./ui/Reveal";
-import { experiences } from "../data/experience";
+import { experiences, education } from "../data/experience";
 import { useLang } from "../i18n/LanguageProvider";
 import { ui } from "../i18n/strings";
 
@@ -65,6 +65,27 @@ export function Experience() {
           </Reveal>
         ))}
       </ol>
+
+      <Reveal>
+        <h3 className="mt-14 font-serif text-2xl font-semibold text-ink">
+          {t(ui.sections.education.title)}
+        </h3>
+        <ul className="mt-5 space-y-5">
+          {education.map((ed) => (
+            <li key={ed.school}>
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                <p className="font-semibold text-ink">{t(ed.degree)}</p>
+                <span className="shrink-0 text-sm text-muted tabular-nums">{t(ed.period)}</span>
+              </div>
+              <p className="mt-0.5 text-sm font-semibold text-accent">
+                {ed.school}
+                <span className="font-normal text-muted"> · {t(ed.location)}</span>
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft text-pretty">{t(ed.detail)}</p>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </Section>
   );
 }

@@ -53,8 +53,8 @@ export const ui = {
       focus: { fr: "Focus", en: "Focus" },
     },
     statusValue: {
-      fr: "Freelance & temps partiel",
-      en: "Freelance & part-time",
+      fr: "PFE, freelance & temps partiel",
+      en: "Internship, freelance & part-time",
     },
     focusValue: {
       fr: "Mise en production & DevOps",
@@ -83,6 +83,9 @@ export const ui = {
         en: "A few projects I've built end to end. Some were delivered inside companies and stay confidential — they're described at a high level, with repositories kept private.",
       },
     },
+    education: {
+      title: { fr: "Formation", en: "Education" },
+    },
     experience: {
       title: { fr: "Mon parcours", en: "Where I've worked" },
       intro: {
@@ -93,8 +96,8 @@ export const ui = {
     contact: {
       title: { fr: "Travaillons ensemble", en: "Let's work together" },
       intro: {
-        fr: "Ouvert aux missions à temps partiel et en freelance. Le plus rapide pour me joindre reste l'email ou le téléphone — je réponds généralement sous 24 h.",
-        en: "Open to part-time and freelance full-stack work. The fastest way to reach me is email or phone — I usually reply within a day.",
+        fr: "Ouvert à un PFE et aux missions à temps partiel ou en freelance. Le plus rapide pour me joindre reste l'email ou le téléphone — je réponds généralement sous 24 h.",
+        en: "Open to a final-year internship and to part-time or freelance full-stack work. The fastest way to reach me is email or phone — I usually reply within a day.",
       },
     },
   },
@@ -114,8 +117,8 @@ export const ui = {
         label: { fr: "CI/CD · Docker · Cloud", en: "CI/CD · Docker · Cloud" },
       },
       {
-        value: { fr: "Systèmes", en: "Systems" },
-        label: { fr: "Windows Server · Réseau", en: "Windows Server · Network" },
+        value: { fr: "En production", en: "In production" },
+        label: { fr: "Utilisée au siège de KAMA CI", en: "Used at KAMA CI head office" },
       },
     ],
   },
@@ -160,10 +163,6 @@ export const ui = {
     copied: { fr: "Copié !", en: "Copied!" },
     copyAria: { fr: "Copier l'adresse email", en: "Copy email address" },
     copiedAria: { fr: "Adresse email copiée", en: "Email address copied" },
-    formNote: {
-      fr: "Vous préférez un formulaire ? Un formulaire de contact (ex. Formspree) pourra être ajouté ici — pour l'instant, l'email et le téléphone sont les plus rapides.",
-      en: "Prefer a form? A contact form (e.g. Formspree) can be added here later — for now, email and phone are the quickest ways to reach me.",
-    },
   },
 
   footer: {
